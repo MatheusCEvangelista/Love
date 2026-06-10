@@ -1,0 +1,368 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Feliz Dia dos Namorados 💕</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html, body {
+      min-height: 100%;
+      background: #120609;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: 'DM Sans', sans-serif;
+    }
+
+    #app {
+      width: 100%;
+      max-width: 480px;
+      min-height: 100vh;
+      background: #1a0a14;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hearts-bg {
+      position: absolute;
+      top: 0; left: 0; right: 0; bottom: 0;
+      pointer-events: none;
+      overflow: hidden;
+    }
+
+    .floating-heart {
+      position: absolute;
+      opacity: 0.15;
+      animation: floatUp linear infinite;
+    }
+
+    @keyframes floatUp {
+      0%   { transform: translateY(110vh) rotate(0deg);  opacity: 0.1; }
+      50%  { opacity: 0.2; }
+      100% { transform: translateY(-80px) rotate(20deg); opacity: 0; }
+    }
+
+    .screen {
+      display: none;
+      padding: 3rem 2rem;
+      text-align: center;
+      position: relative;
+      z-index: 2;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      min-height: 100vh;
+    }
+    .screen.active { display: flex; }
+
+    .big-heart {
+      font-size: 5rem;
+      margin: 1rem 0;
+      animation: pulse 1.5s ease-in-out infinite;
+      display: block;
+      line-height: 1;
+    }
+    @keyframes pulse {
+      0%, 100% { transform: scale(1); }
+      50%       { transform: scale(1.12); }
+    }
+
+    .title {
+      font-family: 'Playfair Display', serif;
+      font-size: 2.2rem;
+      color: #ffcce0;
+      line-height: 1.25;
+      margin-bottom: 0.5rem;
+    }
+    .title em { font-style: italic; color: #ff6b9d; }
+
+    .subtitle {
+      font-size: 1rem;
+      color: #c9849a;
+      margin-bottom: 2rem;
+      font-weight: 300;
+      line-height: 1.7;
+      max-width: 290px;
+    }
+
+    .btn {
+      background: linear-gradient(135deg, #e0406b, #c92d5a);
+      color: #fff;
+      border: none;
+      border-radius: 50px;
+      padding: 0.8rem 2.2rem;
+      font-size: 1rem;
+      font-family: 'DM Sans', sans-serif;
+      cursor: pointer;
+      transition: transform 0.15s, box-shadow 0.15s;
+      box-shadow: 0 4px 16px #e0406b44;
+      margin-top: 0.5rem;
+    }
+    .btn:hover  { transform: scale(1.04); box-shadow: 0 6px 24px #e0406b66; }
+    .btn:active { transform: scale(0.97); }
+
+    .btn-ghost {
+      background: transparent;
+      border: 1px solid #c9849a44;
+      color: #c9849a;
+      box-shadow: none;
+    }
+    .btn-ghost:hover { background: #ffffff10; }
+
+    /* ── GAME ── */
+    .game-title {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.5rem;
+      color: #ffcce0;
+      margin-bottom: 0.3rem;
+    }
+    .game-sub { font-size: 0.85rem; color: #c9849a; margin-bottom: 1.2rem; }
+
+    .score-row {
+      display: flex;
+      gap: 1rem;
+      justify-content: center;
+      margin-bottom: 1rem;
+    }
+    .score-box {
+      background: #2a0e1e;
+      border: 1px solid #6b3050;
+      border-radius: 10px;
+      padding: 0.4rem 1.1rem;
+      font-size: 0.82rem;
+      color: #c9849a;
+      min-width: 90px;
+    }
+    .score-box span {
+      color: #ff6b9d;
+      font-weight: 500;
+      font-size: 1.1rem;
+      display: block;
+    }
+
+    #pairs-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 10px;
+      width: 100%;
+      max-width: 340px;
+      margin: 0 auto 1.2rem;
+    }
+
+    .card-tile {
+      aspect-ratio: 1;
+      border-radius: 10px;
+      cursor: pointer;
+      position: relative;
+      transition: transform 0.35s;
+      transform-style: preserve-3d;
+    }
+    .card-tile.flipped  { transform: rotateY(180deg); }
+    .card-tile.matched  { opacity: 0.55; pointer-events: none; }
+
+    .card-face {
+      position: absolute;
+      inset: 0;
+      border-radius: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.7rem;
+      backface-visibility: hidden;
+      -webkit-backface-visibility: hidden;
+    }
+    .card-back {
+      background: #3d1a2d;
+      border: 1px solid #6b3050;
+      color: #c9849a;
+      font-size: 1.2rem;
+    }
+    .card-front {
+      background: #5c1f3d;
+      border: 1px solid #c9849a44;
+      transform: rotateY(180deg);
+    }
+
+    /* ── WIN ── */
+    .win-msg { font-family: 'Playfair Display', serif; font-size: 1.9rem; color: #ff6b9d; margin-bottom: 0.5rem; }
+    .win-sub  { color: #c9849a; font-size: 0.95rem; margin-bottom: 1.5rem; max-width: 280px; line-height: 1.6; }
+
+    .confetti-piece {
+      position: absolute;
+      width: 8px;
+      height: 8px;
+      border-radius: 2px;
+      pointer-events: none;
+      animation: confettiFall 1.2s ease-in forwards;
+      z-index: 10;
+    }
+    @keyframes confettiFall {
+      0%   { transform: translateY(-20px) rotate(0deg);   opacity: 1; }
+      100% { transform: translateY(400px) rotate(720deg); opacity: 0; }
+    }
+  </style>
+</head>
+<body>
+<div id="app">
+  <div class="hearts-bg" id="hearts-bg"></div>
+
+  <!-- TELA 1: Boas-vindas -->
+  <div class="screen active" id="screen-home">
+    <span class="big-heart">❤️</span>
+    <h1 class="title">Feliz Dia<br>dos <em>Namorados</em></h1>
+    <p class="subtitle">Uma surpresa especial pra você 🌹</p>
+    <button class="btn" onclick="goTo('screen-msg')">Abrir minha surpresa</button>
+  </div>
+
+  <!-- TELA 2: Mensagem -->
+  <div class="screen" id="screen-msg">
+    <span class="big-heart">💌</span>
+    <h2 class="title" style="font-size:1.7rem">Te amo muito,<br><em>muito mesmo</em></h2>
+    <p class="subtitle">
+      Cada dia ao seu lado é especial.<br>
+      Obrigado por existir na minha vida. 🌸
+    </p>
+    <button class="btn" onclick="goTo('screen-game')">Jogar nosso jogo</button>
+    <button class="btn btn-ghost" onclick="goTo('screen-home')" style="margin-top:0.4rem">← Voltar</button>
+  </div>
+
+  <!-- TELA 3: Jogo da memória -->
+  <div class="screen" id="screen-game">
+    <h2 class="game-title">Jogo da memória do amor</h2>
+    <p class="game-sub">Encontre os pares apaixonados 💞</p>
+    <div class="score-row">
+      <div class="score-box">Tentativas<span id="attempts">0</span></div>
+      <div class="score-box">Pares<span id="pairs-found">0/6</span></div>
+    </div>
+    <div id="pairs-grid"></div>
+    <button class="btn btn-ghost" style="font-size:0.85rem" onclick="initGame()">🔄 Embaralhar</button>
+    <button class="btn btn-ghost" style="margin-top:0.4rem;font-size:0.85rem" onclick="goTo('screen-home')">← Voltar</button>
+  </div>
+
+  <!-- TELA 4: Vitória -->
+  <div class="screen" id="screen-win">
+    <span class="big-heart">🎉</span>
+    <h2 class="win-msg">Você achou todos!</h2>
+    <p class="win-sub" id="win-stats">Incrível! Assim como nosso amor, você nunca desiste 💕</p>
+    <button class="btn" onclick="goTo('screen-msg')">Ver mensagem de amor</button>
+    <button class="btn btn-ghost" style="margin-top:0.4rem" onclick="initGame(); goTo('screen-game')">Jogar de novo</button>
+  </div>
+</div>
+
+<script>
+  const EMOJIS = ['💋','🌹','💍','🫀','🌸','💑'];
+  let flipped = [], matched = 0, attempts = 0, lock = false;
+
+  function goTo(id) {
+    document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+    document.getElementById(id).classList.add('active');
+    if (id === 'screen-game') initGame();
+  }
+
+  function shuffle(arr) {
+    const a = [...arr];
+    for (let i = a.length - 1; i > 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1));
+      [a[i], a[j]] = [a[j], a[i]];
+    }
+    return a;
+  }
+
+  function initGame() {
+    const grid = document.getElementById('pairs-grid');
+    grid.innerHTML = '';
+    const cards = shuffle([...EMOJIS, ...EMOJIS]);
+    flipped = []; matched = 0; attempts = 0; lock = false;
+    document.getElementById('attempts').textContent = '0';
+    document.getElementById('pairs-found').textContent = '0/6';
+
+    cards.forEach((emoji) => {
+      const tile = document.createElement('div');
+      tile.className = 'card-tile';
+      tile.innerHTML = `
+        <div class="card-face card-back">♥</div>
+        <div class="card-face card-front">${emoji}</div>
+      `;
+      tile.dataset.emoji = emoji;
+      tile.addEventListener('click', () => flipCard(tile));
+      grid.appendChild(tile);
+    });
+  }
+
+  function flipCard(tile) {
+    if (lock || tile.classList.contains('flipped') || tile.classList.contains('matched')) return;
+    tile.classList.add('flipped');
+    flipped.push(tile);
+
+    if (flipped.length === 2) {
+      lock = true;
+      attempts++;
+      document.getElementById('attempts').textContent = attempts;
+      const [a, b] = flipped;
+      if (a.dataset.emoji === b.dataset.emoji) {
+        a.classList.add('matched');
+        b.classList.add('matched');
+        matched++;
+        document.getElementById('pairs-found').textContent = `${matched}/6`;
+        flipped = []; lock = false;
+        if (matched === 6) {
+          setTimeout(() => {
+            spawnConfetti();
+            document.getElementById('win-stats').textContent =
+              `Completou em ${attempts} tentativas! Assim como nosso amor, você nunca desiste 💕`;
+            goTo('screen-win');
+          }, 700);
+        }
+      } else {
+        setTimeout(() => {
+          a.classList.remove('flipped');
+          b.classList.remove('flipped');
+          flipped = []; lock = false;
+        }, 950);
+      }
+    }
+  }
+
+  function spawnConfetti() {
+    const app = document.getElementById('app');
+    const colors = ['#ff6b9d','#ffcce0','#e0406b','#ffd6e8','#c92d5a','#fff'];
+    for (let i = 0; i < 35; i++) {
+      const c = document.createElement('div');
+      c.className = 'confetti-piece';
+      c.style.cssText = `
+        left:${Math.random() * 100}%;
+        top:0;
+        background:${colors[i % colors.length]};
+        animation-delay:${Math.random() * 0.7}s;
+        animation-duration:${0.9 + Math.random() * 0.7}s;
+      `;
+      app.appendChild(c);
+      c.addEventListener('animationend', () => c.remove());
+    }
+  }
+
+  // Corações flutuantes de fundo
+  (function spawnHearts() {
+    const bg = document.getElementById('hearts-bg');
+    const hEmojis = ['❤️','💕','💗','💓','🌹'];
+    for (let i = 0; i < 20; i++) {
+      const h = document.createElement('div');
+      h.className = 'floating-heart';
+      h.textContent = hEmojis[i % hEmojis.length];
+      h.style.cssText = `
+        left:${Math.random() * 100}%;
+        bottom:-10%;
+        animation-duration:${5 + Math.random() * 7}s;
+        animation-delay:${Math.random() * 7}s;
+        font-size:${12 + Math.random() * 14}px;
+      `;
+      bg.appendChild(h);
+    }
+  })();
+</script>
+</body>
+</html>
