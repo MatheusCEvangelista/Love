@@ -13,7 +13,7 @@
       min-height: 100%;
       background: #120609;
       display: flex;
-      align-items: center;
+      align-items: flex-start;
       justify-content: center;
       font-family: 'DM Sans', sans-serif;
     }
@@ -33,15 +33,13 @@
       pointer-events: none;
       overflow: hidden;
     }
-
     .floating-heart {
       position: absolute;
       opacity: 0.15;
       animation: floatUp linear infinite;
     }
-
     @keyframes floatUp {
-      0%   { transform: translateY(110vh) rotate(0deg);  opacity: 0.1; }
+      0%   { transform: translateY(110vh) rotate(0deg); opacity: 0.1; }
       50%  { opacity: 0.2; }
       100% { transform: translateY(-80px) rotate(20deg); opacity: 0; }
     }
@@ -114,20 +112,10 @@
     .btn-ghost:hover { background: #ffffff10; }
 
     /* ── GAME ── */
-    .game-title {
-      font-family: 'Playfair Display', serif;
-      font-size: 1.5rem;
-      color: #ffcce0;
-      margin-bottom: 0.3rem;
-    }
+    .game-title { font-family: 'Playfair Display', serif; font-size: 1.5rem; color: #ffcce0; margin-bottom: 0.3rem; }
     .game-sub { font-size: 0.85rem; color: #c9849a; margin-bottom: 1.2rem; }
 
-    .score-row {
-      display: flex;
-      gap: 1rem;
-      justify-content: center;
-      margin-bottom: 1rem;
-    }
+    .score-row { display: flex; gap: 1rem; justify-content: center; margin-bottom: 1rem; }
     .score-box {
       background: #2a0e1e;
       border: 1px solid #6b3050;
@@ -137,12 +125,7 @@
       color: #c9849a;
       min-width: 90px;
     }
-    .score-box span {
-      color: #ff6b9d;
-      font-weight: 500;
-      font-size: 1.1rem;
-      display: block;
-    }
+    .score-box span { color: #ff6b9d; font-weight: 500; font-size: 1.1rem; display: block; }
 
     #pairs-grid {
       display: grid;
@@ -152,7 +135,6 @@
       max-width: 340px;
       margin: 0 auto 1.2rem;
     }
-
     .card-tile {
       aspect-ratio: 1;
       border-radius: 10px;
@@ -163,39 +145,21 @@
     }
     .card-tile.flipped  { transform: rotateY(180deg); }
     .card-tile.matched  { opacity: 0.55; pointer-events: none; }
-
     .card-face {
-      position: absolute;
-      inset: 0;
-      border-radius: 10px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
+      position: absolute; inset: 0; border-radius: 10px;
+      display: flex; align-items: center; justify-content: center;
       font-size: 1.7rem;
-      backface-visibility: hidden;
-      -webkit-backface-visibility: hidden;
+      backface-visibility: hidden; -webkit-backface-visibility: hidden;
     }
-    .card-back {
-      background: #3d1a2d;
-      border: 1px solid #6b3050;
-      color: #c9849a;
-      font-size: 1.2rem;
-    }
-    .card-front {
-      background: #5c1f3d;
-      border: 1px solid #c9849a44;
-      transform: rotateY(180deg);
-    }
+    .card-back { background: #3d1a2d; border: 1px solid #6b3050; color: #c9849a; font-size: 1.2rem; }
+    .card-front { background: #5c1f3d; border: 1px solid #c9849a44; transform: rotateY(180deg); }
 
     /* ── WIN ── */
     .win-msg { font-family: 'Playfair Display', serif; font-size: 1.9rem; color: #ff6b9d; margin-bottom: 0.5rem; }
     .win-sub  { color: #c9849a; font-size: 0.95rem; margin-bottom: 1.5rem; max-width: 280px; line-height: 1.6; }
 
     .confetti-piece {
-      position: absolute;
-      width: 8px;
-      height: 8px;
-      border-radius: 2px;
+      position: absolute; width: 8px; height: 8px; border-radius: 2px;
       pointer-events: none;
       animation: confettiFall 1.2s ease-in forwards;
       z-index: 10;
@@ -204,33 +168,287 @@
       0%   { transform: translateY(-20px) rotate(0deg);   opacity: 1; }
       100% { transform: translateY(400px) rotate(720deg); opacity: 0; }
     }
+
+    /* ── ANSIEDADE ── */
+    #screen-ansiedade { padding: 2.5rem 1.8rem; justify-content: flex-start; padding-top: 3rem; }
+    .anx-title { font-family: 'Playfair Display', serif; font-size: 1.7rem; color: #c9c0ff; margin-bottom: 0.3rem; line-height: 1.3; }
+    .anx-title em { font-style: italic; color: #a899ff; }
+    .anx-sub { font-size: 0.88rem; color: #9e97c9; margin-bottom: 1.8rem; line-height: 1.7; max-width: 300px; }
+
+    .breath-wrap { position: relative; width: 160px; height: 160px; margin: 0 auto 0.6rem; }
+    .breath-ring {
+      position: absolute; border-radius: 50%;
+      border: 1.5px solid #a899ff44;
+      animation: ringPulse 4s ease-in-out infinite;
+    }
+    .breath-ring:nth-child(1) { inset: 0; animation-delay: 0s; }
+    .breath-ring:nth-child(2) { inset: 15px; animation-delay: 0.4s; border-color: #a899ff66; }
+    .breath-ring:nth-child(3) { inset: 30px; animation-delay: 0.8s; border-color: #a899ff88; }
+    .breath-core {
+      position: absolute; inset: 45px; border-radius: 50%;
+      background: #2d1f5e; border: 1.5px solid #a899ffaa;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1.8rem;
+      animation: corePulse 4s ease-in-out infinite;
+    }
+    @keyframes ringPulse {
+      0%, 100% { transform: scale(1); opacity: 0.4; }
+      50%       { transform: scale(1.08); opacity: 0.9; }
+    }
+    @keyframes corePulse {
+      0%, 100% { transform: scale(1); background: #2d1f5e; }
+      50%       { transform: scale(1.05); background: #3d2a7a; }
+    }
+    .breath-label { font-size: 0.8rem; color: #9e97c9; margin-bottom: 1.8rem; letter-spacing: 0.05em; }
+
+    .carta-wrap {
+      width: 100%; max-width: 340px;
+      background: #1e1340; border: 1px solid #a899ff33;
+      border-radius: 16px; padding: 1.2rem 1.4rem; margin-bottom: 1rem;
+    }
+    .carta-header { display: flex; align-items: center; gap: 8px; margin-bottom: 0.8rem; }
+    .carta-icon { font-size: 1.1rem; }
+    .carta-label { font-size: 0.8rem; color: #9e97c9; letter-spacing: 0.04em; text-transform: uppercase; }
+    .carta-area {
+      width: 100%; min-height: 140px;
+      background: transparent; border: none; outline: none; resize: none;
+      font-family: 'Playfair Display', serif; font-style: italic;
+      font-size: 0.97rem; color: #d4ceff; line-height: 1.8;
+      caret-color: #a899ff;
+    }
+    .carta-area::placeholder { color: #5c5290; font-style: italic; }
+    .carta-footer {
+      display: flex; justify-content: space-between; align-items: center;
+      margin-top: 0.6rem; border-top: 1px solid #a899ff22; padding-top: 0.6rem;
+    }
+    .carta-chars { font-size: 0.75rem; color: #5c5290; }
+    .carta-save {
+      background: transparent; border: 1px solid #a899ff55; color: #a899ff;
+      border-radius: 50px; padding: 0.35rem 1rem; font-size: 0.8rem;
+      font-family: 'DM Sans', sans-serif; cursor: pointer; transition: background 0.15s;
+    }
+    .carta-save:hover { background: #a899ff22; }
+    .carta-saved { font-size: 0.8rem; color: #7a6fd4; margin-top: 0.5rem; min-height: 1.1em; transition: opacity 0.3s; }
+    .anx-btn {
+      background: linear-gradient(135deg, #6b5ce7, #4f3fbf); color: #fff;
+      border: none; border-radius: 50px; padding: 0.75rem 2rem;
+      font-size: 0.95rem; font-family: 'DM Sans', sans-serif; cursor: pointer;
+      box-shadow: 0 4px 16px #6b5ce744; transition: transform 0.15s, box-shadow 0.15s;
+      margin-top: 0.5rem;
+    }
+    .anx-btn:hover { transform: scale(1.04); box-shadow: 0 6px 22px #6b5ce766; }
+    .anx-btn:active { transform: scale(0.97); }
+
+    /* ══════════════════════════════
+       SURPRESA
+    ══════════════════════════════ */
+    #screen-surpresa {
+      padding: 0;
+      justify-content: flex-start;
+      align-items: stretch;
+      min-height: 100vh;
+      text-align: left;
+    }
+
+    .surp-header {
+      padding: 2.5rem 2rem 1rem;
+      text-align: center;
+      position: relative;
+      z-index: 3;
+    }
+    .surp-title {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.8rem;
+      color: #ffe8a0;
+      margin-bottom: 0.3rem;
+      line-height: 1.25;
+    }
+    .surp-title em { font-style: italic; color: #ffd166; }
+    .surp-sub { font-size: 0.85rem; color: #c9b07a; line-height: 1.6; margin-bottom: 0.8rem; }
+
+    .surp-progress {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: #2a1f08;
+      border: 1px solid #ffd16633;
+      border-radius: 50px;
+      padding: 0.35rem 1rem;
+      font-size: 0.82rem;
+      color: #c9b07a;
+      margin-bottom: 0.5rem;
+    }
+    .surp-progress span { color: #ffd166; font-weight: 500; }
+
+    /* Campo de caça */
+    .surp-field {
+      position: relative;
+      width: 100%;
+      flex: 1;
+      min-height: 480px;
+      background: radial-gradient(ellipse at 50% 60%, #1c1505 0%, #0e0b02 100%);
+      overflow: hidden;
+    }
+
+    /* Estrelinhas de fundo */
+    .star-bg {
+      position: absolute;
+      width: 2px; height: 2px;
+      background: #fffbe0;
+      border-radius: 50%;
+      opacity: 0;
+      animation: twinkle ease-in-out infinite;
+    }
+    @keyframes twinkle {
+      0%, 100% { opacity: 0; }
+      50%       { opacity: 0.7; }
+    }
+
+    /* Objetos escondidos */
+    .hidden-obj {
+      position: absolute;
+      font-size: 2rem;
+      cursor: pointer;
+      user-select: none;
+      transform-origin: center;
+      transition: transform 0.2s;
+      animation: wobble 3s ease-in-out infinite;
+      filter: drop-shadow(0 0 6px #ffd16644);
+      z-index: 2;
+    }
+    .hidden-obj:hover { transform: scale(1.25) rotate(-5deg); }
+    .hidden-obj:active { transform: scale(0.9); }
+    .hidden-obj.found {
+      animation: foundPop 0.5s ease forwards;
+      pointer-events: none;
+      filter: grayscale(1) opacity(0.3);
+    }
+    @keyframes wobble {
+      0%, 100% { transform: rotate(-4deg) scale(1); }
+      50%       { transform: rotate(4deg) scale(1.06); }
+    }
+    @keyframes foundPop {
+      0%   { transform: scale(1); }
+      40%  { transform: scale(1.5) rotate(10deg); }
+      100% { transform: scale(0.6) rotate(-5deg); opacity: 0.3; }
+    }
+
+    /* Modal de mensagem */
+    .msg-overlay {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: #00000099;
+      z-index: 100;
+      align-items: center;
+      justify-content: center;
+      padding: 2rem;
+      animation: fadeIn 0.2s ease;
+    }
+    .msg-overlay.open { display: flex; }
+    @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+
+    .msg-card {
+      background: #1f1505;
+      border: 1px solid #ffd16666;
+      border-radius: 20px;
+      padding: 2rem 1.8rem;
+      max-width: 340px;
+      width: 100%;
+      text-align: center;
+      animation: cardPop 0.3s cubic-bezier(0.34,1.56,0.64,1);
+      position: relative;
+    }
+    @keyframes cardPop {
+      from { transform: scale(0.7); opacity: 0; }
+      to   { transform: scale(1);   opacity: 1; }
+    }
+    .msg-emoji { font-size: 3rem; display: block; margin-bottom: 0.8rem; }
+    .msg-number { font-size: 0.75rem; color: #c9b07a; letter-spacing: 0.08em; margin-bottom: 0.4rem; text-transform: uppercase; }
+    .msg-text {
+      font-family: 'Playfair Display', serif;
+      font-style: italic;
+      font-size: 1.1rem;
+      color: #ffe8a0;
+      line-height: 1.75;
+      margin-bottom: 1.5rem;
+    }
+    .msg-close {
+      background: linear-gradient(135deg, #d4a017, #b8860b);
+      color: #fff;
+      border: none;
+      border-radius: 50px;
+      padding: 0.65rem 1.8rem;
+      font-size: 0.95rem;
+      font-family: 'DM Sans', sans-serif;
+      cursor: pointer;
+      transition: transform 0.15s;
+    }
+    .msg-close:hover { transform: scale(1.04); }
+
+    /* Tela de vitória surpresa */
+    .surp-win {
+      display: none;
+      position: absolute;
+      inset: 0;
+      background: #0e0b02ee;
+      z-index: 50;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 2rem;
+      animation: fadeIn 0.5s ease;
+    }
+    .surp-win.show { display: flex; }
+    .surp-win-title {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.9rem;
+      color: #ffe8a0;
+      margin-bottom: 0.5rem;
+      line-height: 1.3;
+    }
+    .surp-win-sub { color: #c9b07a; font-size: 0.95rem; line-height: 1.7; max-width: 260px; margin-bottom: 1.5rem; }
+
+    .surp-back {
+      background: transparent;
+      border: 1px solid #ffd16644;
+      color: #c9b07a;
+      border-radius: 50px;
+      padding: 0.65rem 1.8rem;
+      font-size: 0.9rem;
+      font-family: 'DM Sans', sans-serif;
+      cursor: pointer;
+      transition: background 0.15s;
+      margin-top: 0.5rem;
+    }
+    .surp-back:hover { background: #ffffff10; }
   </style>
 </head>
 <body>
 <div id="app">
   <div class="hearts-bg" id="hearts-bg"></div>
 
-  <!-- TELA 1: Boas-vindas -->
+  <!-- ══ TELA 1: Home ══ -->
   <div class="screen active" id="screen-home">
     <span class="big-heart">❤️</span>
     <h1 class="title">Feliz Dia<br>dos <em>Namorados</em></h1>
     <p class="subtitle">Uma surpresa especial pra você 🌹</p>
     <button class="btn" onclick="goTo('screen-msg')">Abrir minha surpresa</button>
+    <button class="btn btn-ghost" style="margin-top:0.6rem" onclick="goTo('screen-surpresa')">✨ Surpresa</button>
+    <button class="btn btn-ghost" style="margin-top:0.4rem" onclick="goTo('screen-ansiedade')">🫁 Ansiedade</button>
   </div>
 
-  <!-- TELA 2: Mensagem -->
+  <!-- ══ TELA 2: Mensagem ══ -->
   <div class="screen" id="screen-msg">
     <span class="big-heart">💌</span>
     <h2 class="title" style="font-size:1.7rem">Te amo muito,<br><em>muito mesmo</em></h2>
-    <p class="subtitle">
-      Cada dia ao seu lado é especial.<br>
-      Obrigado por existir na minha vida. 🌸
-    </p>
+    <p class="subtitle">Cada dia ao seu lado é especial.<br>Obrigado por existir na minha vida. 🌸</p>
     <button class="btn" onclick="goTo('screen-game')">Jogar nosso jogo</button>
-    <button class="btn btn-ghost" onclick="goTo('screen-home')" style="margin-top:0.4rem">← Voltar</button>
+    <button class="btn btn-ghost" style="margin-top:0.4rem" onclick="goTo('screen-home')">← Voltar</button>
   </div>
 
-  <!-- TELA 3: Jogo da memória -->
+  <!-- ══ TELA 3: Jogo ══ -->
   <div class="screen" id="screen-game">
     <h2 class="game-title">Jogo da memória do amor</h2>
     <p class="game-sub">Encontre os pares apaixonados 💞</p>
@@ -243,126 +461,346 @@
     <button class="btn btn-ghost" style="margin-top:0.4rem;font-size:0.85rem" onclick="goTo('screen-home')">← Voltar</button>
   </div>
 
-  <!-- TELA 4: Vitória -->
+  <!-- ══ TELA 4: Vitória jogo ══ -->
   <div class="screen" id="screen-win">
     <span class="big-heart">🎉</span>
     <h2 class="win-msg">Você achou todos!</h2>
-    <p class="win-sub" id="win-stats">Incrível! Assim como nosso amor, você nunca desiste 💕</p>
+    <p class="win-sub" id="win-stats">Assim como nosso amor, você nunca desiste 💕</p>
     <button class="btn" onclick="goTo('screen-msg')">Ver mensagem de amor</button>
     <button class="btn btn-ghost" style="margin-top:0.4rem" onclick="initGame(); goTo('screen-game')">Jogar de novo</button>
   </div>
+
+  <!-- ══ TELA 5: Ansiedade ══ -->
+  <div class="screen" id="screen-ansiedade" style="padding:2.5rem 1.8rem;justify-content:flex-start;padding-top:3rem;">
+    <h2 class="anx-title">Respira<br><em>estou aqui</em></h2>
+    <p class="anx-sub">Quando a ansiedade chegar, pare um segundo. Respira com o círculo e depois escreve o que sente.</p>
+    <div class="breath-wrap">
+      <div class="breath-ring"></div>
+      <div class="breath-ring"></div>
+      <div class="breath-ring"></div>
+      <div class="breath-core">🫁</div>
+    </div>
+    <p class="breath-label" id="breath-text">inspire... expire...</p>
+    <div class="carta-wrap">
+      <div class="carta-header">
+        <span class="carta-icon">✉️</span>
+        <span class="carta-label">Escreva pra mim</span>
+      </div>
+      <textarea class="carta-area" id="carta-input"
+        placeholder="Querido(a)... hoje estou sentindo..."
+        maxlength="800" oninput="updateCarta()"></textarea>
+      <div class="carta-footer">
+        <span class="carta-chars" id="carta-chars">0 / 800</span>
+        <button class="carta-save" onclick="salvarCarta()">Guardar carta 🌙</button>
+      </div>
+    </div>
+    <p class="carta-saved" id="carta-saved"></p>
+    <button class="anx-btn" onclick="goTo('screen-home')">← Voltar</button>
+  </div>
+
+  <!-- ══ TELA 6: Surpresa ══ -->
+  <div class="screen" id="screen-surpresa">
+
+    <div class="surp-header">
+      <h2 class="surp-title">Caça às<br><em>surpresas</em></h2>
+      <p class="surp-sub">Toque nos objetos escondidos e encontre as mensagens que deixei pra você ✨</p>
+      <div class="surp-progress">
+        Encontradas: <span id="surp-count">0</span> de <span id="surp-total">0</span>
+      </div>
+    </div>
+
+    <div class="surp-field" id="surp-field">
+      <!-- estrelas e objetos são injetados via JS -->
+      <div class="surp-win" id="surp-win">
+        <span style="font-size:4rem;display:block;margin-bottom:1rem">🌟</span>
+        <h3 class="surp-win-title">Você encontrou<br>tudo!</h3>
+        <p class="surp-win-sub">Assim como você descobre cada detalhe meu, achou todas as minhas mensagens. Te amo demais. 💛</p>
+        <button class="msg-close" onclick="resetSurpresa()">Jogar de novo ✨</button>
+        <button class="surp-back" onclick="goTo('screen-home')">← Início</button>
+      </div>
+    </div>
+
+    <div style="padding:1.2rem 2rem 2rem;position:relative;z-index:3;text-align:center;">
+      <button class="surp-back" onclick="goTo('screen-home')">← Voltar</button>
+    </div>
+
+  </div>
+
+  <!-- ══ MODAL MENSAGEM ══ -->
+  <div class="msg-overlay" id="msg-overlay" onclick="closeMsg(event)">
+    <div class="msg-card" id="msg-card">
+      <span class="msg-emoji" id="msg-emoji">🌟</span>
+      <p class="msg-number" id="msg-number">Mensagem 1</p>
+      <p class="msg-text" id="msg-text"></p>
+      <button class="msg-close" onclick="closeMsg()">Guardar no coração 💛</button>
+    </div>
+  </div>
+
 </div>
 
 <script>
-  const EMOJIS = ['💋','🌹','💍','🫀','🌸','💑'];
-  let flipped = [], matched = 0, attempts = 0, lock = false;
+/* ══════════════════════════════════════════
+   CONFIGURAÇÃO DAS SURPRESAS
+   Edite aqui as mensagens e emojis!
+══════════════════════════════════════════ */
+const SURPRESAS = [
+  {
+    emoji: '🌹',
+    msg: 'Você é a pessoa mais bonita que já conheci. Não só por fora — mas pela forma como olha pro mundo.'
+  },
+  {
+    emoji: '⭐',
+    msg: 'Lembra da primeira vez que a gente ficou junto? Eu sabia desde aquele dia que algo especial estava começando.'
+  },
+  {
+    emoji: '🎀',
+    msg: 'Eu poderia listar mil coisas que amo em você, mas hoje fico só com uma: a forma como você ri.'
+  },
+  {
+    emoji: '🌙',
+    msg: 'Nos seus dias difíceis, lembra que eu estou aqui. Sempre. Sem prazo, sem condição.'
+  },
+  {
+    emoji: '🦋',
+    msg: 'Você me faz querer ser uma versão melhor de mim todo dia. Obrigado por isso.'
+  },
+  {
+    emoji: '🍀',
+    msg: 'Ter você na minha vida é a minha maior sorte. Sorte que eu não mereço, mas cuido com todo cuidado.'
+  },
+  {
+    emoji: '🕯️',
+    msg: 'Quando tudo parece escuro, você é a luz que eu procuro. Sempre.'
+  },
+  {
+    emoji: '💌',
+    msg: 'Esse aqui não é um dia dos namorados qualquer. É o nosso. E é o mais especial que já tive.'
+  }
+];
 
-  function goTo(id) {
-    document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
-    document.getElementById(id).classList.add('active');
-    if (id === 'screen-game') initGame();
+/* Posições dos objetos (% left, % top) — ajuste se quiser */
+const POSICOES = [
+  [12, 8],  [72, 5],  [45, 18],
+  [85, 25], [8,  42], [60, 38],
+  [30, 58], [78, 55], [18, 72],
+  [55, 75]
+];
+
+let surpFound = 0;
+
+function buildSurpresa() {
+  const field = document.getElementById('surp-field');
+  /* remove objetos antigos mas mantém win overlay */
+  field.querySelectorAll('.hidden-obj, .star-bg').forEach(el => el.remove());
+
+  const win = document.getElementById('surp-win');
+  win.classList.remove('show');
+  surpFound = 0;
+  document.getElementById('surp-count').textContent = '0';
+  document.getElementById('surp-total').textContent = SURPRESAS.length;
+
+  /* estrelinhas de fundo */
+  for (let i = 0; i < 40; i++) {
+    const s = document.createElement('div');
+    s.className = 'star-bg';
+    s.style.cssText = `left:${Math.random()*100}%;top:${Math.random()*100}%;animation-duration:${1.5+Math.random()*2.5}s;animation-delay:${Math.random()*3}s;`;
+    field.appendChild(s);
   }
 
-  function shuffle(arr) {
-    const a = [...arr];
-    for (let i = a.length - 1; i > 0; i--) {
-      const j = Math.floor(Math.random() * (i + 1));
-      [a[i], a[j]] = [a[j], a[i]];
-    }
-    return a;
+  /* objetos clicáveis */
+  SURPRESAS.forEach((item, i) => {
+    const pos = POSICOES[i % POSICOES.length];
+    const obj = document.createElement('div');
+    obj.className = 'hidden-obj';
+    obj.textContent = item.emoji;
+    obj.style.left = pos[0] + '%';
+    obj.style.top  = pos[1] + '%';
+    obj.style.animationDelay = (i * 0.4) + 's';
+    obj.dataset.idx = i;
+    obj.addEventListener('click', () => revealMsg(obj, i));
+    field.appendChild(obj);
+  });
+}
+
+function revealMsg(obj, idx) {
+  if (obj.classList.contains('found')) return;
+  obj.classList.add('found');
+  surpFound++;
+  document.getElementById('surp-count').textContent = surpFound;
+
+  const item = SURPRESAS[idx];
+  document.getElementById('msg-emoji').textContent = item.emoji;
+  document.getElementById('msg-number').textContent = `Mensagem ${surpFound} de ${SURPRESAS.length}`;
+  document.getElementById('msg-text').textContent = item.msg;
+  document.getElementById('msg-overlay').classList.add('open');
+
+  /* checa vitória depois de fechar modal */
+  document.getElementById('msg-overlay')._checkWin = true;
+}
+
+function closeMsg(e) {
+  const overlay = document.getElementById('msg-overlay');
+  if (e && e.target !== overlay) return;
+  overlay.classList.remove('open');
+  if (overlay._checkWin && surpFound === SURPRESAS.length) {
+    overlay._checkWin = false;
+    setTimeout(() => {
+      spawnGoldConfetti();
+      document.getElementById('surp-win').classList.add('show');
+    }, 400);
+  } else {
+    overlay._checkWin = false;
   }
+}
 
-  function initGame() {
-    const grid = document.getElementById('pairs-grid');
-    grid.innerHTML = '';
-    const cards = shuffle([...EMOJIS, ...EMOJIS]);
-    flipped = []; matched = 0; attempts = 0; lock = false;
-    document.getElementById('attempts').textContent = '0';
-    document.getElementById('pairs-found').textContent = '0/6';
+function resetSurpresa() {
+  buildSurpresa();
+}
 
-    cards.forEach((emoji) => {
-      const tile = document.createElement('div');
-      tile.className = 'card-tile';
-      tile.innerHTML = `
-        <div class="card-face card-back">♥</div>
-        <div class="card-face card-front">${emoji}</div>
-      `;
-      tile.dataset.emoji = emoji;
-      tile.addEventListener('click', () => flipCard(tile));
-      grid.appendChild(tile);
-    });
+function spawnGoldConfetti() {
+  const app = document.getElementById('app');
+  const colors = ['#ffd166','#ffe8a0','#d4a017','#fffbe0','#c9b07a'];
+  for (let i = 0; i < 40; i++) {
+    const c = document.createElement('div');
+    c.className = 'confetti-piece';
+    c.style.cssText = `left:${Math.random()*100}%;top:0;background:${colors[i%colors.length]};animation-delay:${Math.random()*0.8}s;animation-duration:${1+Math.random()*0.8}s;z-index:200;`;
+    app.appendChild(c);
+    c.addEventListener('animationend', () => c.remove());
   }
+}
 
-  function flipCard(tile) {
-    if (lock || tile.classList.contains('flipped') || tile.classList.contains('matched')) return;
-    tile.classList.add('flipped');
-    flipped.push(tile);
+/* ══ NAVEGAÇÃO ══ */
+function goTo(id) {
+  document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  if (id === 'screen-game')     initGame();
+  if (id === 'screen-ansiedade') startBreath();
+  if (id === 'screen-surpresa') buildSurpresa();
+  window.scrollTo(0, 0);
+}
 
-    if (flipped.length === 2) {
-      lock = true;
-      attempts++;
-      document.getElementById('attempts').textContent = attempts;
-      const [a, b] = flipped;
-      if (a.dataset.emoji === b.dataset.emoji) {
-        a.classList.add('matched');
-        b.classList.add('matched');
-        matched++;
-        document.getElementById('pairs-found').textContent = `${matched}/6`;
-        flipped = []; lock = false;
-        if (matched === 6) {
-          setTimeout(() => {
-            spawnConfetti();
-            document.getElementById('win-stats').textContent =
-              `Completou em ${attempts} tentativas! Assim como nosso amor, você nunca desiste 💕`;
-            goTo('screen-win');
-          }, 700);
-        }
-      } else {
+/* ══ RESPIRAÇÃO ══ */
+const breathPhases    = ['inspire...', 'segure...', 'expire...', 'pausa...'];
+const breathDurations = [4000, 2000, 4000, 2000];
+let breathTimer = null;
+
+function startBreath() {
+  let phase = 0;
+  const label = document.getElementById('breath-text');
+  clearTimeout(breathTimer);
+  function tick() {
+    label.textContent = breathPhases[phase];
+    phase = (phase + 1) % breathPhases.length;
+    breathTimer = setTimeout(tick, breathDurations[phase]);
+  }
+  tick();
+}
+
+/* ══ CARTA ══ */
+function updateCarta() {
+  const ta = document.getElementById('carta-input');
+  document.getElementById('carta-chars').textContent = `${ta.value.length} / 800`;
+}
+function salvarCarta() {
+  const val = document.getElementById('carta-input').value.trim();
+  const msg = document.getElementById('carta-saved');
+  if (!val) {
+    msg.textContent = 'Escreve algo primeiro 💜';
+    msg.style.opacity = '1';
+    setTimeout(() => msg.style.opacity = '0', 2500);
+    return;
+  }
+  const ts = new Date().toLocaleDateString('pt-BR', {day:'2-digit',month:'long',year:'numeric'});
+  const blob = new Blob([`Carta — ${ts}\n\n${val}`], {type:'text/plain'});
+  const url  = URL.createObjectURL(blob);
+  const a    = document.createElement('a');
+  a.href = url; a.download = `carta-${Date.now()}.txt`; a.click();
+  URL.revokeObjectURL(url);
+  msg.textContent = 'Carta guardada com carinho 🌙';
+  msg.style.opacity = '1';
+  setTimeout(() => msg.style.opacity = '0', 3000);
+}
+
+/* ══ JOGO ══ */
+const EMOJIS = ['💋','🌹','💍','🫀','🌸','💑'];
+let flipped = [], matched = 0, attempts = 0, lock = false;
+
+function shuffle(arr) {
+  const a = [...arr];
+  for (let i = a.length-1; i > 0; i--) {
+    const j = Math.floor(Math.random()*(i+1));
+    [a[i],a[j]] = [a[j],a[i]];
+  }
+  return a;
+}
+function initGame() {
+  const grid = document.getElementById('pairs-grid');
+  grid.innerHTML = '';
+  const cards = shuffle([...EMOJIS,...EMOJIS]);
+  flipped=[]; matched=0; attempts=0; lock=false;
+  document.getElementById('attempts').textContent = '0';
+  document.getElementById('pairs-found').textContent = '0/6';
+  cards.forEach(emoji => {
+    const tile = document.createElement('div');
+    tile.className = 'card-tile';
+    tile.innerHTML = `<div class="card-face card-back">♥</div><div class="card-face card-front">${emoji}</div>`;
+    tile.dataset.emoji = emoji;
+    tile.addEventListener('click', () => flipCard(tile));
+    grid.appendChild(tile);
+  });
+}
+function flipCard(tile) {
+  if (lock || tile.classList.contains('flipped') || tile.classList.contains('matched')) return;
+  tile.classList.add('flipped');
+  flipped.push(tile);
+  if (flipped.length === 2) {
+    lock = true; attempts++;
+    document.getElementById('attempts').textContent = attempts;
+    const [a,b] = flipped;
+    if (a.dataset.emoji === b.dataset.emoji) {
+      a.classList.add('matched'); b.classList.add('matched');
+      matched++;
+      document.getElementById('pairs-found').textContent = `${matched}/6`;
+      flipped=[]; lock=false;
+      if (matched === 6) {
         setTimeout(() => {
-          a.classList.remove('flipped');
-          b.classList.remove('flipped');
-          flipped = []; lock = false;
-        }, 950);
+          spawnConfetti();
+          document.getElementById('win-stats').textContent = `Completou em ${attempts} tentativas! Assim como nosso amor, você nunca desiste 💕`;
+          goTo('screen-win');
+        }, 700);
       }
+    } else {
+      setTimeout(() => {
+        a.classList.remove('flipped'); b.classList.remove('flipped');
+        flipped=[]; lock=false;
+      }, 950);
     }
   }
-
-  function spawnConfetti() {
-    const app = document.getElementById('app');
-    const colors = ['#ff6b9d','#ffcce0','#e0406b','#ffd6e8','#c92d5a','#fff'];
-    for (let i = 0; i < 35; i++) {
-      const c = document.createElement('div');
-      c.className = 'confetti-piece';
-      c.style.cssText = `
-        left:${Math.random() * 100}%;
-        top:0;
-        background:${colors[i % colors.length]};
-        animation-delay:${Math.random() * 0.7}s;
-        animation-duration:${0.9 + Math.random() * 0.7}s;
-      `;
-      app.appendChild(c);
-      c.addEventListener('animationend', () => c.remove());
-    }
+}
+function spawnConfetti() {
+  const app = document.getElementById('app');
+  const colors = ['#ff6b9d','#ffcce0','#e0406b','#ffd6e8','#c92d5a','#fff'];
+  for (let i = 0; i < 35; i++) {
+    const c = document.createElement('div');
+    c.className = 'confetti-piece';
+    c.style.cssText = `left:${Math.random()*100}%;top:0;background:${colors[i%colors.length]};animation-delay:${Math.random()*0.7}s;animation-duration:${0.9+Math.random()*0.7}s;`;
+    app.appendChild(c);
+    c.addEventListener('animationend', () => c.remove());
   }
+}
 
-  // Corações flutuantes de fundo
-  (function spawnHearts() {
-    const bg = document.getElementById('hearts-bg');
-    const hEmojis = ['❤️','💕','💗','💓','🌹'];
-    for (let i = 0; i < 20; i++) {
-      const h = document.createElement('div');
-      h.className = 'floating-heart';
-      h.textContent = hEmojis[i % hEmojis.length];
-      h.style.cssText = `
-        left:${Math.random() * 100}%;
-        bottom:-10%;
-        animation-duration:${5 + Math.random() * 7}s;
-        animation-delay:${Math.random() * 7}s;
-        font-size:${12 + Math.random() * 14}px;
-      `;
-      bg.appendChild(h);
-    }
-  })();
+/* ══ CORAÇÕES ══ */
+(function() {
+  const bg = document.getElementById('hearts-bg');
+  const h = ['❤️','💕','💗','💓','🌹'];
+  for (let i = 0; i < 20; i++) {
+    const el = document.createElement('div');
+    el.className = 'floating-heart';
+    el.textContent = h[i % h.length];
+    el.style.cssText = `left:${Math.random()*100}%;bottom:-10%;animation-duration:${5+Math.random()*7}s;animation-delay:${Math.random()*7}s;font-size:${12+Math.random()*14}px;`;
+    bg.appendChild(el);
+  }
+})();
 </script>
 </body>
 </html>
